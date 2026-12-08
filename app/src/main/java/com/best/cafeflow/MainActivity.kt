@@ -144,12 +144,18 @@ fun CafeApp(vm: CafeViewModel) {
                     )
                 }
             }
-        },
-        snackbarHost = {
-            vm.notice?.let { msg ->
-                Snackbar(hostColor = Panel2, modifier = Modifier.padding(12.dp)) { Text(msg, color = Cream) }
+        },   
+    snackbarHost = {
+        vm.notice?.let { msg ->
+            Snackbar(
+                modifier = Modifier.padding(12.dp),
+                containerColor = Panel2,
+                contentColor = Cream
+            ) {
+                Text(msg, color = Cream)
             }
         }
+    }
     ) { padding ->
         AnimatedContent(tab, transitionSpec = {
             (fadeIn(tween(180)) + slideInHorizontally { it / 12 }) togetherWith
